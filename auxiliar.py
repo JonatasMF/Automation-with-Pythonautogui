@@ -1,3 +1,4 @@
+# ENCONTRA COORDENADAS NA TELA
 import pyautogui as pg
 import time as tm
 

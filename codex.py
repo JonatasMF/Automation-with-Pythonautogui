@@ -1,9 +1,11 @@
+# Importando as bibliotecas necessárias
 import pyautogui as pg
 import time as tm
 import pandas as pd
 
 link_sistem = "https://dlp.hashtagtreinamentos.com/python/intensivao/login"
 
+# Abrindo o navegador e acessando o sistema
 pg.PAUSE = 0.5
 pg.press("win")
 pg.write("chrome")
@@ -14,6 +16,8 @@ pg.press("backspace")
 pg.write(link_sistem)
 pg.press("enter")
 tm.sleep(4)
+
+# Fazendo login no sistema.
 pg.press("tab")
 pg.write("pythonimpressionador@gmail.com")
 pg.press("tab")
@@ -22,10 +26,11 @@ tm.sleep(2)
 pg.press("tab")
 pg.press("enter")
 
-
+# Leitura da tabela de produtos
 tab1 = pd.read_csv("produtos.csv")
 print(tab1)
 
+# Função para cadastro dos produtos no sistema, utilizando as coordenadas encontradas no arquivo auxiliar.py
 for linha in tab1.index:
     codigo = tab1.loc[linha,"codigo"]
     marca = tab1.loc[linha,"marca"]
